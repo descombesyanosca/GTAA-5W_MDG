@@ -1,25 +1,952 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FSC Madagascar 2026 | Tableau de bord 5W</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<style>:root{--blue:#008bc7;--navy:#073653;--orange:#f28c28;--green:#57a846;--red:#dc5b55;--teal:#5db9b2;--bg:#f4f7f9;--line:#dbe5ea;--text:#17364a;--muted:#6d7f8a}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}header{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;color:#fff;background:linear-gradient(115deg,#073653,#006b9f)}.brand{display:flex;gap:14px;align-items:center}.logo{width:92px;height:64px;background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:6px}.logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}.brand h1{font-size:23px;margin:0}.brand p{margin:3px 0 0;color:#d9eef8}.update{font-size:12px;padding:7px 12px;border:1px solid #ffffff44;border-radius:18px}.tabs{display:flex;background:#fff;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}.tab{border:0;background:transparent;padding:14px 20px;font-weight:700;color:#738491;cursor:pointer;border-bottom:3px solid transparent}.tab.active{color:var(--blue);border-color:var(--orange)}.filters{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr)) auto;gap:9px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin-bottom:4px}select,button{width:100%;padding:8px 9px;border:1px solid #cad9e2;border-radius:7px;background:#fff;color:var(--text)}button{cursor:pointer}.reset{background:var(--navy);color:#fff;border:0;align-self:end}.page{display:none;padding:16px 20px}.page.active{display:block}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(5,1fr);margin-bottom:14px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 3px 12px #16394d10;overflow:hidden}.kpi{padding:15px;border-top:4px solid var(--blue)}.kpi span{font-size:11px;color:var(--muted);font-weight:700}.kpi b{display:block;font-size:27px;color:var(--navy);margin-top:5px}.kpi small{color:#7d8c96}.home{grid-template-columns:1.05fr 1.5fr}.presence{grid-template-columns:1.8fr 1fr}.response{grid-template-columns:1.35fr 1fr}.head{padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px;font-weight:750}.content{padding:14px}.context{font-size:13px;color:#425b6a;text-align:justify}.objectives{display:grid;gap:9px;margin-top:12px}.objective{padding:10px;border-left:4px solid var(--orange);background:#f8fafb}.objective.so2{border-color:var(--blue)}#map,#map2{height:570px;background:#e8eef1}.chart{height:250px;padding:12px}.chart.tall{height:310px}.stack{display:grid;gap:14px}.tablewrap{max-height:300px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:#eff4f7;text-align:left;padding:8px}td{padding:7px 8px;border-top:1px solid #edf1f3}.exports{display:flex;gap:8px;padding:0 20px 14px}.exports button{width:auto;color:#fff;border:0}.pdf{background:#df7b00}.excel{background:#267346}.png{background:#1769aa}.note{font-size:11px;color:#71828d;padding:8px 14px;background:#fbfcfd;border-top:1px solid var(--line)}footer{text-align:center;padding:15px;color:#71828d;background:#fff;border-top:1px solid var(--line)}@media(max-width:1100px){.filters{grid-template-columns:repeat(4,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}.home,.presence,.response{grid-template-columns:1fr}}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.tabs{overflow:auto;padding:0}.filters,.kpis{grid-template-columns:1fr 1fr}.page{padding:10px}.brand h1{font-size:18px}}.diag{margin:0 20px 14px;padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px #16394d10}.diag-dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#e8eef2}.diag-title{font-weight:750;color:var(--navy)}.diag-detail{font-size:12px;color:var(--muted);margin-top:2px}.diag.ok{border-left:5px solid #2e7d32}.diag.ok .diag-dot{background:#e8f5e9;color:#2e7d32}.diag.warn{border-left:5px solid #ef6c00}.diag.warn .diag-dot{background:#fff3e0;color:#ef6c00}.diag.error{border-left:5px solid #c62828}.diag.error .diag-dot{background:#ffebee;color:#c62828}</style></head><body>
-<header><div class="brand"><div class="logo"><img src="assets/wfp_logo.png" alt="World Food Programme"></div><div><h1>Madagascar • Tableau de bord interactif 5W</h1><p>Food Security Cluster • Janvier à décembre 2026</p></div></div><div class="update">Dernière mise à jour : 08/12/2026</div></header>
-<nav class="tabs"><button class="tab active" data-page="accueil">Accueil</button><button class="tab" data-page="presence">Présence opérationnelle</button><button class="tab" data-page="reponse">Réponse mensuelle</button></nav>
-<section class="filters"><div><label>Région</label><select id="region"></select></div><div><label>District</label><select id="district"></select></div><div><label>Commune</label><select id="commune"></select></div><div><label>Partenaire</label><select id="partner"></select></div><div><label>Activité</label><select id="activity"></select></div><div><label>Mois</label><select id="month"></select></div><div><label>Statut</label><select id="status"></select></div><button id="reset" class="reset">Réinitialiser</button></section>
-<section id="joinDiagnostic" class="diag"><div class="diag-dot" id="diagIcon">⏳</div><div><div class="diag-title" id="diagTitle">Vérification de la jointure communale</div><div class="diag-detail" id="diagDetail">Chargement des données et de la carte…</div></div></section><div class="exports"><button class="pdf" id="pdf">Export PDF</button><button class="png" id="png">Export PNG</button><button class="excel" id="excel">Export Excel</button></div>
-<main id="dashboard">
-<section id="accueil" class="page active"><div class="grid kpis"><div class="card kpi"><span>BÉNÉFICIAIRES ATTEINTS</span><b id="kReached">0</b><small id="rate">0 % de la cible</small></div><div class="card kpi"><span>BÉNÉFICIAIRES CIBLÉS</span><b id="kTarget">0</b></div><div class="card kpi"><span>PARTENAIRES ACTIFS</span><b id="kPartners">0</b></div><div class="card kpi"><span>COMMUNES COUVERTES</span><b id="kCommunes">0</b></div><div class="card kpi"><span>BUDGET</span><b id="kBudget">0</b></div></div><div class="grid home"><div class="card"><div class="head">Couverture par district (ADM2)</div><div id="map"></div><div class="note">Limites officielles des districts ADM2, jointure par ADM2_PCODE.</div></div><div class="stack"><div class="card"><div class="head">Contexte et objectifs stratégiques</div><div class="content context">Le tableau de bord FSC Madagascar 2026 consolide les interventions 5W des partenaires. Les filtres permettent d’analyser la couverture par région, district, commune, partenaire, activité, mois et statut.<div class="objectives"><div class="objective"><b>SO1</b> • Assistance alimentaire appropriée pour prévenir la dégradation de la sécurité alimentaire.</div><div class="objective so2"><b>SO2</b> • Restauration et renforcement de la résilience des moyens d’existence.</div></div></div></div><div class="card"><div class="head">Réponse par partenaire</div><div class="chart"><canvas id="partnerChart"></canvas></div></div><div class="card"><div class="head">Atteints par objectif stratégique</div><div class="chart"><canvas id="objectiveChart"></canvas></div></div></div></div></section>
-<section id="presence" class="page"><div class="grid presence"><div class="card"><div class="head">Présence par commune (ADM3)</div><div id="map2"></div></div><div class="stack"><div class="card"><div class="head">Partenaires par région</div><div class="chart tall"><canvas id="regionChart"></canvas></div></div><div class="card"><div class="head">Activités par partenaire</div><div class="chart tall"><canvas id="activityChart"></canvas></div></div></div></div><div class="card" style="margin-top:14px"><div class="head">Détail des interventions filtrées</div><div class="tablewrap"><table><thead><tr><th>Partenaire</th><th>Région</th><th>District</th><th>Commune</th><th>Activité</th><th>Statut</th><th>Atteints</th></tr></thead><tbody id="detail"></tbody></table></div></div></section>
-<section id="reponse" class="page"><div class="grid response"><div class="stack"><div class="card"><div class="head">Bénéficiaires atteints par mois</div><div class="chart tall"><canvas id="monthlyChart"></canvas></div></div><div class="card"><div class="head">Atteints par activité</div><div class="chart tall"><canvas id="activityReached"></canvas></div></div></div><div class="stack"><div class="card"><div class="head">Modalités de réponse</div><div class="chart tall"><canvas id="modalityChart"></canvas></div></div><div class="card"><div class="head">Statut des interventions</div><div class="chart"><canvas id="statusChart"></canvas></div></div><div class="card"><div class="head">Répartition démographique</div><div class="chart"><canvas id="genderChart"></canvas></div></div></div></div></section>
-</main><footer>FSC Madagascar • Source : Base 5W partenaires • Développé pour le suivi opérationnel 2026</footer>
-<script>let DATA=[];let ADMIN_TOPO=null;let GEO_EMBEDDED=null;let DISTRICTS=null;let ADM2_TOPO=null;let ADM3_TOPO=null;const $=id=>document.getElementById(id);const NF=new Intl.NumberFormat('fr-FR');const USD=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'USD',maximumFractionDigits:0});let charts={},geo=null,maps=[],layers=[];
-function norm(x){return (x||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')};function uniq(a){return [...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'))};function setOptions(id,arr,label){const old=$(id).value;$(id).innerHTML=`<option value="">${label}</option>`+arr.map(v=>`<option>${v}</option>`).join('');if(arr.includes(old))$(id).value=old}function filters(){return {r:$('region').value,d:$('district').value,c:$('commune').value,p:$('partner').value,a:$('activity').value,m:$('month').value,s:$('status').value}}function filtered(){const f=filters();return DATA.filter(x=>(!f.r||x.ADM1_EN===f.r)&&(!f.d||x.ADM2_EN===f.d)&&(!f.c||x.ADM3_PCODE===f.c)&&(!f.p||x.Partenaire===f.p)&&(!f.a||x.Activite===f.a)&&(!f.m||x.Date_Mois.slice(0,7)===f.m)&&(!f.s||x.Statut===f.s))}function sum(rows,k){return rows.reduce((a,x)=>a+(+x[k]||0),0)}function by(rows,k,v='Beneficiaires_Atteints'){const o={};rows.forEach(x=>o[x[k]]=(o[x[k]]||0)+(+x[v]||0));return o}function chart(id,type,labels,values,extra={}){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data:values,backgroundColor:extra.colors||['#008bc7','#f28c28','#57a846','#dc5b55','#5db9b2','#566c91','#f1c232'],borderColor:extra.line?'#f28c28':'#fff',borderWidth:extra.line?2:1,fill:false,tension:.25}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:extra.horizontal?'y':'x',plugins:{legend:{display:type!=='bar'&&type!=='line',position:'right',labels:{boxWidth:10,font:{size:10}}}},scales:(type==='bar'||type==='line')?{y:{beginAtZero:true,grid:{color:'#edf2f4'}},x:{grid:{display:false}}}:{}}})}
-function setCommuneOptions(rows){const old=$('commune').value,seen=new Map();rows.forEach(x=>{if(x.ADM3_PCODE&&!seen.has(x.ADM3_PCODE))seen.set(x.ADM3_PCODE,x.ADM3_EN||x.ADM3_PCODE)});$('commune').innerHTML='<option value="">Toutes les communes</option>'+[...seen.entries()].sort((a,b)=>a[1].localeCompare(b[1],'fr')).map(([code,name])=>`<option value="${code}">${name}</option>`).join('');if(seen.has(old))$('commune').value=old}
-function initializeFilters(){setOptions('region',uniq(DATA.map(x=>x.ADM1_EN)),'Toutes les régions');setOptions('partner',uniq(DATA.map(x=>x.Partenaire)),'Tous les partenaires');setOptions('activity',uniq(DATA.map(x=>x.Activite)),'Toutes les activités');setOptions('month',uniq(DATA.map(x=>x.Date_Mois.slice(0,7))),'Tous les mois');setOptions('status',uniq(DATA.map(x=>x.Statut)),'Tous les statuts');cascade()}function cascade(){const r=$('region').value,d=$('district').value;setOptions('district',uniq(DATA.filter(x=>!r||x.ADM1_EN===r).map(x=>x.ADM2_EN)),'Tous les districts');if(d)$('district').value=d;const dd=$('district').value;setCommuneOptions(DATA.filter(x=>(!r||x.ADM1_EN===r)&&(!dd||x.ADM2_EN===dd)))}
-function updateKPIs(rows){const reached=sum(rows,'Beneficiaires_Atteints'),target=sum(rows,'Beneficiaires_Cibles');$('kReached').textContent=NF.format(reached);$('kTarget').textContent=NF.format(target);$('kPartners').textContent=uniq(rows.map(x=>x.Partenaire)).length;$('kCommunes').textContent=uniq(rows.map(x=>x.ADM3_PCODE)).length;$('kBudget').textContent=USD.format(sum(rows,'Budget_USD'));$('rate').textContent=(target?Math.round(reached/target*100):0)+' % de la cible'}
-function updateCharts(rows){let p=Object.entries(by(rows,'Partenaire')).sort((a,b)=>b[1]-a[1]);chart('partnerChart','bar',p.map(x=>x[0]),p.map(x=>x[1]),{horizontal:true});let o=Object.entries(by(rows,'Objectif_Strategique')).sort();chart('objectiveChart','doughnut',o.map(x=>x[0]),o.map(x=>x[1]));let rg={};rows.forEach(x=>(rg[x.ADM1_EN]||(rg[x.ADM1_EN]=new Set())).add(x.Partenaire));let rr=Object.entries(rg).map(([k,v])=>[k,v.size]).sort((a,b)=>b[1]-a[1]);chart('regionChart','bar',rr.map(x=>x[0]),rr.map(x=>x[1]),{horizontal:true});let ac={};rows.forEach(x=>{const k=x.Partenaire+' • '+x.Activite;ac[k]=(ac[k]||0)+1});let aa=Object.entries(ac).sort((a,b)=>b[1]-a[1]).slice(0,12);chart('activityChart','bar',aa.map(x=>x[0]),aa.map(x=>x[1]),{horizontal:true});let mo=Object.entries(by(rows,'Date_Mois')).sort();chart('monthlyChart','line',mo.map(x=>new Date(x[0]).toLocaleDateString('fr-FR',{month:'short',year:'2-digit'})),mo.map(x=>x[1]),{line:true});let ar=Object.entries(by(rows,'Activite')).sort((a,b)=>b[1]-a[1]);chart('activityReached','bar',ar.map(x=>x[0]),ar.map(x=>x[1]),{horizontal:true});let md=Object.entries(by(rows,'Modalite')).sort((a,b)=>b[1]-a[1]);chart('modalityChart','doughnut',md.map(x=>x[0]),md.map(x=>x[1]));let st=Object.entries(by(rows,'Statut','ID_Intervention')).map(([k])=>[k,rows.filter(x=>x.Statut===k).length]);chart('statusChart','doughnut',st.map(x=>x[0]),st.map(x=>x[1]));chart('genderChart','doughnut',['Hommes','Femmes','Enfants <5 ans'],[sum(rows,'Hommes_Atteints'),sum(rows,'Femmes_Atteintes'),sum(rows,'Enfants_Moins_5ans')])}
-function updateTable(rows){$('detail').innerHTML=rows.slice(0,250).map(x=>`<tr><td>${x.Partenaire}</td><td>${x.ADM1_EN}</td><td>${x.ADM2_EN}</td><td>${x.ADM3_PCODE}</td><td>${x.Activite}</td><td>${x.Statut}</td><td>${NF.format(x.Beneficiaires_Atteints)}</td></tr>`).join('')}
-function color(v,max){const t=max?v/max:0;return t>.75?'#07557e':t>.5?'#178ab5':t>.25?'#59b5ce':t>0?'#b9dfeb':'#eef2f4'}function updateMaps(rows){if(!GEO_EMBEDDED||!DISTRICTS)return;const commune={},district={};rows.forEach(r=>{const v=+r.Beneficiaires_Atteints||0;if(r.ADM3_PCODE)commune[r.ADM3_PCODE]=(commune[r.ADM3_PCODE]||0)+v;if(r.ADM2_PCODE)district[r.ADM2_PCODE]=(district[r.ADM2_PCODE]||0)+v});layers.forEach((layer,i)=>{const sums=i===0?district:commune,max=Math.max(0,...Object.values(sums));layer.eachLayer(l=>{const p=l.feature.properties||{},code=i===0?p.ADM2_PCODE:p.ADM3_PCODE,name=i===0?p.ADM2_EN:p.ADM3_EN,v=sums[code]||0;l.setStyle({fillColor:v?color(v,max):'#e0e5e9',fillOpacity:.85,color:'#fff',weight:i===0?1.1:.5});l.bindPopup(`<b>${name||'District non identifié'}</b><br>Code : ${code||'Non renseigné'}<br>Région : ${p.ADM1_EN||''}<br>Bénéficiaires atteints : <b>${NF.format(v)}</b>`)})})}
-async function initMaps(){maps=[L.map('map',{zoomControl:true}),L.map('map2',{zoomControl:true})];maps.forEach(m=>m.setView([-19.2,46.8],6,{animate:false}));try{GEO_EMBEDDED=topojson.feature(ADM3_TOPO,ADM3_TOPO.objects.mdg_bnd_adm3_com_pam);DISTRICTS=topojson.feature(ADM2_TOPO,ADM2_TOPO.objects.mdg_bnd_adm2_dis_pam);maps.forEach((m,i)=>{const l=L.geoJSON(i===0?DISTRICTS:GEO_EMBEDDED,{style:{color:'#fff',weight:.7,fillColor:'#dfe8ec',fillOpacity:.8}}).addTo(m);layers.push(l);(i===0?m.fitBounds(l.getBounds(),{padding:[10,10],animate:false}):null)});updateMaps(filtered())}catch(e){console.error(e);['map','map2'].forEach(id=>$(id).innerHTML='<div style="padding:30px;color:#6d7f8a">La carte administrative n’a pas pu être chargée.</div>')}}
-function testADM3JoinVisual(){const box=$('joinDiagnostic'),icon=$('diagIcon'),title=$('diagTitle'),detail=$('diagDetail');try{const dataCodes=new Set(DATA.map(x=>x.ADM3_PCODE).filter(Boolean)),mapCodes=new Set((GEO_EMBEDDED.features||[]).map(f=>(f.properties||{}).ADM3_PCODE).filter(Boolean)),matched=[...dataCodes].filter(c=>mapCodes.has(c)),missing=[...dataCodes].filter(c=>!mapCodes.has(c)),testCode=matched[0],row=DATA.find(x=>x.ADM3_PCODE===testCode),feature=(GEO_EMBEDDED.features||[]).find(f=>(f.properties||{}).ADM3_PCODE===testCode),coverage=dataCodes.size?Math.round(matched.length/dataCodes.size*100):0;if(!matched.length){box.className='diag error';icon.textContent='✕';title.textContent='Jointure ADM3_PCODE non valide';detail.textContent=`0 code commun entre ${dataCodes.size} codes dans les interventions et ${mapCodes.size} codes cartographiques.`;return false}if(missing.length){box.className='diag warn';icon.textContent='!';title.textContent=`Jointure partielle : ${coverage}%`;detail.textContent=`${matched.length}/${dataCodes.size} communes des interventions correspondent à la carte. Exemple valide : ${(row&&row.ADM3_EN)||testCode} (${testCode}). ${missing.length} code(s) sans géométrie.`;return true}box.className='diag ok';icon.textContent='✓';title.textContent='Jointure ADM3_PCODE valide';detail.textContent=`${matched.length}/${dataCodes.size} communes correspondent à la carte. Test : ${(row&&row.ADM3_EN)||(feature&&feature.properties.ADM3_EN)||testCode} (${testCode}), district ${(feature&&feature.properties.ADM2_EN)||''}, région ${(feature&&feature.properties.ADM1_EN)||''}.`;return true}catch(e){box.className='diag error';icon.textContent='✕';title.textContent='Erreur de diagnostic cartographique';detail.textContent=e.message;return false}}
-function zoomTo(level,value){if(!value||!layers.length)return;const key=level==='region'?'ADM1_EN':level==='district'?'ADM2_EN':'ADM3_PCODE';layers.forEach((layer,i)=>{if(i===0&&level==='commune')return;const selected=[];layer.eachLayer(l=>{if((l.feature.properties||{})[key]===value)selected.push(l)});if(selected.length){maps[i].fitBounds(L.featureGroup(selected).getBounds(),{padding:[25,25]});if(level==='commune')selected[0].openPopup()}})}
-function apply(){cascade();const rows=filtered();updateKPIs(rows);updateCharts(rows);updateTable(rows);updateMaps(rows)}document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');setTimeout(()=>{const i=b.dataset.page==='presence'?1:0,m=maps[i],l=layers[i];if(m){m.stop();m.invalidateSize({animate:false,pan:false});if(l&&l.getBounds().isValid())m.fitBounds(l.getBounds(),{padding:[20,20],animate:false})}},250)});$('region').onchange=()=>{cascade();apply();zoomTo('region',$('region').value)};$('district').onchange=()=>{cascade();apply();zoomTo('district',$('district').value)};$('commune').onchange=()=>{apply();zoomTo('commune',$('commune').value)};['partner','activity','month','status'].forEach(id=>$(id).onchange=apply);$('reset').onclick=()=>{['region','district','commune','partner','activity','month','status'].forEach(id=>$(id).value='');apply()};
-$('excel').onclick=()=>{const ws=XLSX.utils.json_to_sheet(filtered());const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Données filtrées');XLSX.writeFile(wb,'FSC_Madagascar_2026.xlsx')};$('png').onclick=async()=>{const c=await html2canvas($('dashboard'),{scale:2,useCORS:true});const a=document.createElement('a');a.download='FSC_Dashboard_2026.png';a.href=c.toDataURL('image/png');a.click()};$('pdf').onclick=async()=>{const c=await html2canvas($('dashboard'),{scale:1.5,useCORS:true});const {jsPDF}=window.jspdf,pdf=new jsPDF('p','mm','a4'),w=190,px=c.width/w,slice=Math.floor(277*px);let y=0,p=0;while(y<c.height){if(p++)pdf.addPage();const h=Math.min(slice,c.height-y),part=document.createElement('canvas');part.width=c.width;part.height=h;part.getContext('2d').drawImage(c,0,y,c.width,h,0,0,c.width,h);pdf.addImage(part.toDataURL('image/jpeg',.92),'JPEG',10,10,w,h/px);y+=h}pdf.save('FSC_Dashboard_2026.pdf')};async function bootstrap(){try{[DATA,ADMIN_TOPO,ADM2_TOPO,ADM3_TOPO]=await Promise.all([fetch('data/interventions.json').then(r=>r.json()),fetch('data/mdg_bnd_adm.json').then(r=>r.json()),fetch('data/mdg_bnd_adm2_dis_pam.json').then(r=>r.json()),fetch('data/mdg_bnd_adm3_com_pam.json').then(r=>r.json())]);initializeFilters();apply();await initMaps();testADM3JoinVisual()}catch(e){console.error(e);alert('Impossible de charger les fichiers du dashboard : '+e.message)}}bootstrap();</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Food Security Cluster Madagascar | Tableau de bord 5W</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root{--wfp:#0088ce;--navy:#073b5c;--ink:#172b3a;--muted:#667785;--bg:#f4f7fa;--line:#dfe7ed;--white:#fff;--green:#219653;--orange:#f2994a;--red:#d64545;--shadow:0 10px 24px rgba(17,55,78,.08);--radius:12px}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:14px}
+    .topbar{background:linear-gradient(120deg,#06364f,#075f8f 64%,#0088ce);color:white;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:18px}.brand img{width:110px;height:58px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}.brand h1{font-size:20px;margin:0 0 4px;font-weight:700}.brand p{margin:0;color:#d9eef8;font-size:12px}
+    .update{text-align:right;font-size:12px;color:#d9eef8}.update strong{display:block;font-size:14px;color:#fff;margin-top:2px}
+    .nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 28px;overflow-x:auto;scrollbar-width:thin}
+    .nav button{border:0;background:transparent;padding:14px 18px;color:#526673;font-weight:600;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;transition:.15s;font-size:13px}
+    .nav button.active{color:var(--wfp);border-color:var(--wfp);font-weight:700}.nav button:hover:not(.active){color:var(--wfp)}
+    main{max-width:1600px;margin:auto;padding:22px}
+    .card{background:#fff;border:1px solid #e8eef2;border-radius:var(--radius);box-shadow:var(--shadow);transition:box-shadow .2s}.card:hover{box-shadow:0 12px 28px rgba(17,55,78,.12)}
+    .filters{padding:16px 18px;display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:12px;margin-bottom:18px;align-items:end}
+    .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+    .field select{width:100%;border:1px solid #d5e0e7;border-radius:8px;padding:9px 10px;background:#fff;color:#203744;font-size:13px}
+    .reset{border:0;border-radius:8px;padding:10px 14px;background:#eaf5fb;color:#0876ad;font-weight:700;cursor:pointer;transition:.15s}.reset:hover{background:#d4e9f5}
+    .kpis{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:18px}
+    .kpi{padding:16px;min-height:112px;position:relative;overflow:hidden;border-left:4px solid var(--accent,var(--wfp))}
+    .kpi small{display:block;color:var(--muted);font-weight:600;font-size:11px;min-height:30px;line-height:1.3}
+    .kpi strong{display:block;font-size:22px;margin-top:6px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
+    .kpi em{font-size:11px;color:#85949e;font-style:normal}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px}
+    .panel{padding:18px}.panel h2{margin:0 0 4px;font-size:15px;color:var(--navy);font-weight:700}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .map-tools{display:flex;gap:8px}.map-tools select{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;background:#fff;color:var(--ink)}
+    
+    /* Cartes améliorées */
+    .map{height:520px;min-height:450px;width:100%;border-radius:10px;overflow:hidden;background:#f8f9fa;z-index:1;position:relative;box-shadow:inset 0 0 10px rgba(0,0,0,0.05);}
+    .map-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: 520px; }
+    
+    .chart-wrap{height:220px;position:relative}
+    .stack{display:grid;gap:18px}.split{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+    .rank{display:grid;gap:10px}.rank-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;font-size:12px}
+    .rank-row b{background:#e8f5fb;color:#0876ad;border-radius:6px;padding:5px 0;text-align:center;font-weight:700;font-size:11px}
+    .bar{height:6px;background:#eaf0f3;border-radius:9px;overflow:hidden;margin-top:4px}
+    .bar i{display:block;height:100%;background:var(--wfp);border-radius:9px;transition:width .4s}
+    .table-card{padding:0;overflow:hidden}.table-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .table-head h2{margin:0;font-size:15px;color:var(--navy)}.table-head input{border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:240px;font-size:13px}
+    .table-scroll{overflow:auto;max-height:430px}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th{position:sticky;top:0;background:#eff5f8;color:#49606d;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+    td{padding:10px 12px;border-bottom:1px solid #eef2f5;white-space:nowrap;color:#2a3e4b}
+    tr:hover td{background:#f8fbfd}
+    .badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#eef5f8;color:#47606e;font-weight:600;font-size:11px}
+    .badge.réalisé{background:#e6f4ea;color:#1e7b3c}.badge.planifié{background:#fff4e5;color:#b86e00}.badge.en-cours{background:#e3f0fa;color:#0a6d9e}
+    .empty{text-align:center;padding:40px;color:var(--muted);font-style:italic}
+    .page{display:none}.page.active{display:block}
+    .note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+    .status{padding:10px 14px;border-radius:8px;background:#fff5e8;color:#9a5a00;font-size:12px;font-weight:600;margin-bottom:16px}
+    
+    /* Styles des infobulles */
+    .leaflet-tooltip.custom-tooltip {background: rgba(255,255,255,0.98);border: 1px solid #cbd5e1;border-radius: 8px;box-shadow: 0 4px 12px rgba(0,0,0,0.15);padding: 12px 16px;font-family: 'Inter', sans-serif;font-size: 13px;color: #172b3a;max-width: 260px;}
+    .leaflet-tooltip.custom-tooltip strong { font-size: 14px; color: #0088ce; display: block; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;}
+    .leaflet-tooltip.custom-tooltip span { display: block; margin-bottom: 4px; }
+    
+    .legend-box { background: white; padding: 12px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); line-height: 1.5; font-size: 12px; color: #172b3a;}
+    .legend-box i { width: 20px; height: 14px; display: inline-block; margin-right: 8px; border: 1px solid #ccc; vertical-align: middle; border-radius: 2px;}
+    .legend-title { font-weight: 700; margin-bottom: 8px; display: block; font-size: 13px; color: #073b5c;}
+
+    /* Message carte vide */
+    .map-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; color: #667785; font-style: italic; text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px;}
+
+    /* Bouton de fond de carte personnalisé */
+    .leaflet-control-layers-toggle { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23333"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'); background-size: 20px 20px; width: 34px; height: 34px; }
+
+    /* --- CARTE PROFESSIONNELLE (IMPRIMABLE) --- */
+    .print-map-wrapper { position: relative; width: 100%; height: 100%; background: #f8f9fa; border: 1px solid #ccc; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+    .print-map-title { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 8px 16px; border-radius: 4px; font-weight: 700; font-size: 15px; color: #073b5c; z-index: 1000; text-align: center; border: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); white-space: nowrap; }
+    .print-controls { position: absolute; top: 10px; right: 10px; z-index: 1000; display: flex; gap: 5px; }
+    .print-btn { background: #fff; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; color: #0a6d9e; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: 0.2s; font-size: 13px;}
+    .print-btn:hover { background: #f0f9ff; }
+    .print-select { border: 1px solid #cbd5e1; padding: 7px; border-radius: 6px; font-weight: 600; color: #073b5c; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-size: 13px;}
+
+    /* Styles des étiquettes (Labels) */
+    .label-district { background: transparent; border: none; box-shadow: none; color: #111; font-weight: 700; font-size: 13px; text-shadow: 1.5px 1.5px 0 #fff, -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 0 0 4px #fff; padding: 0; margin: 0; text-align: center;}
+    .label-district::before { display: none; }
+    
+    .label-region { background: transparent; border: none; box-shadow: none; color: #000; font-weight: 800; font-size: 16px; text-transform: uppercase; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 0 6px #fff; padding: 0; margin: 0; text-align: center;}
+    .label-region::before { display: none; }
+
+    .label-commune { background: transparent; border: none; box-shadow: none; color: #111; font-weight: 700; font-size: 11.5px; text-shadow: 1.5px 1.5px 0 #fff, -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 0 0 3px #fff; padding: 0; margin: 0; text-align: center; white-space: normal; line-height: 1.2; pointer-events: none;}
+    .label-commune::before { display: none; }
+
+    /* Panneau d'information */
+    #infoPanel { position: absolute; bottom: 20px; right: 20px; width: 300px; background: rgba(255, 255, 255, 0.98); border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: none; font-family: 'Inter', sans-serif; overflow: hidden; }
+    #infoPanel .ip-header { background: #0088ce; color: white; padding: 10px 14px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center;}
+    #infoPanel .ip-close { cursor: pointer; font-weight: 900; font-size: 16px; opacity: 0.8; }
+    #infoPanel .ip-close:hover { opacity: 1; }
+    #infoPanel .ip-body { padding: 14px; font-size: 12px; color: #172b3a; max-height: 250px; overflow-y: auto;}
+    #infoPanel .ip-stat { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed #eee; padding-bottom: 4px;}
+    #infoPanel .ip-stat span { color: #667785; font-weight: 500; }
+    #infoPanel .ip-stat b { color: #111; font-weight: 700; }
+    #infoPanel .ip-section-title { font-weight: 700; color: #0088ce; margin: 10px 0 6px 0; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;}
+    #infoPanel ul { margin: 0; padding-left: 16px; color: #333; }
+    #infoPanel li { margin-bottom: 3px; }
+
+    /* --- CSS D'IMPRESSION --- */
+    @media print {
+      @page { size: auto; margin: 10mm; } 
+      body * { visibility: hidden; }
+      #printableMapArea, #printableMapArea * { visibility: visible; }
+      #printableMapArea { 
+        position: absolute; 
+        left: 0; 
+        top: 0; 
+        width: 100%; 
+        height: 100%; 
+        margin: 0; 
+        padding: 0; 
+        border: none; 
+        box-shadow: none; 
+        background: white;
+      }
+      .print-controls, .leaflet-control-zoom, .leaflet-control-attribution, #infoPanel { display: none !important; }
+    }
+
+    @media(max-width:1200px){.kpis{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:repeat(3,1fr)} .map-split { grid-template-columns: 1fr; height: auto; gap: 18px;}}
+    @media(max-width:800px){.topbar{align-items:flex-start;padding:14px 18px}.brand img{width:80px;height:46px}.brand h1{font-size:16px}.update{display:none}.grid,.split{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.map{height:400px}main{padding:14px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="wfp_logo.png" alt="Logo WFP" onerror="this.style.display='none'">
+      <div>
+        <h1>Food Security Cluster Madagascar</h1>
+        <p>Tableau de bord opérationnel Who Does What Where (5W)</p>
+      </div>
+    </div>
+    <div class="update">MISE À JOUR<br><strong id="lastUpdate">Chargement…</strong></div>
+  </header>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <button class="active" data-page="executive">Vue exécutive</button>
+    <button data-page="presence">Présence opérationnelle</button>
+    <button data-page="funding">Financement</button>
+    <button data-page="demography">Démographie</button>
+    <button data-page="fivew">Tableau 5W</button>
+  </nav>
+
+  <main>
+    <section class="filters card" aria-label="Filtres">
+      <div class="field"><label for="fRegion">Région</label><select id="fRegion"><option value="">Toutes</option></select></div>
+      <div class="field"><label for="fDistrict">District</label><select id="fDistrict"><option value="">Tous</option></select></div>
+      <div class="field"><label for="fCommune">Commune</label><select id="fCommune"><option value="">Toutes</option></select></div>
+      <div class="field"><label for="fPartner">Partenaire</label><select id="fPartner"><option value="">Tous</option></select></div>
+      <div class="field"><label for="fActivity">Activité</label><select id="fActivity"><option value="">Toutes</option></select></div>
+      <div class="field"><label for="fStatus">Statut</label><select id="fStatus"><option value="">Tous</option></select></div>
+      <button class="reset" id="reset">Réinitialiser</button>
+    </section>
+
+    <div id="dataStatus" class="status" role="status">Chargement des fichiers géographiques et de interventions.json…</div>
+
+    <section id="executive" class="page active">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid">
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Couverture géographique</h2>
+            <div class="map-tools">
+              <select id="adminLevel">
+                <option value="adm1">Régions</option>
+                <option value="adm2" selected>Districts</option>
+                <option value="adm3">Communes</option>
+              </select>
+              <select id="mapMetric">
+                <option value="reached">Bénéficiaires atteints</option>
+                <option value="budget">Budget $</option>
+                <option value="partners">Partenaires</option>
+              </select>
+            </div>
+          </div>
+          <div id="map" class="map"></div>
+          <p class="note">Survolez une zone pour afficher les détails. Utilisez l'icône en haut à droite pour changer le fond de carte.</p>
+        </article>
+        <aside class="stack">
+          <article class="card panel">
+            <h2 style="margin-bottom:14px">Principales régions</h2>
+            <div id="topRegions" class="rank"></div>
+          </article>
+          <article class="card panel">
+            <h2 style="margin-bottom:14px">Statut des interventions</h2>
+            <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+          </article>
+        </aside>
+      </div>
+      <div class="split">
+        <article class="card panel">
+          <h2>Réponse par activité</h2>
+          <div class="chart-wrap"><canvas id="activityChart"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Financement par bailleur</h2>
+          <div class="chart-wrap"><canvas id="donorChart"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Évolution mensuelle</h2>
+          <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ONGLET PRESENCE OPERATIONNELLE -->
+    <section id="presence" class="page">
+      <div class="card panel">
+        <div class="panel-head">
+          <h2>Présence opérationnelle par district et commune</h2>
+          <span class="badge" id="geoSummary">24 régions • 119 districts • 1 611 communes</span>
+        </div>
+        
+        <div class="map-split">
+          <!-- Carte Globale (Dynamique selon le Zoom) -->
+          <div id="presenceMap" class="map"></div>
+          
+          <!-- Carte de Zoom dynamique (Professionnelle) -->
+          <div id="printableMapArea" class="print-map-wrapper">
+            <div id="zoomMap" class="map" style="border: none; border-radius: 0; background: #f8f9fa;"></div>
+            <div id="zoomTitle" class="print-map-title" style="display: none;">Titre de la carte</div>
+            
+            <div class="print-controls" id="printControls" style="display: none;">
+              <select id="printFormat" class="print-select">
+                <option value="A4-portrait">A4 - Portrait</option>
+                <option value="A4-landscape">A4 - Paysage</option>
+                <option value="A3-portrait">A3 - Portrait</option>
+                <option value="A3-landscape">A3 - Paysage</option>
+              </select>
+              <button id="printBtn" class="print-btn" onclick="printMap()">
+                🖨️ Imprimer
+              </button>
+            </div>
+
+            <div id="infoPanel">
+              <div class="ip-header">
+                <span id="ipTitle">Nom de la zone</span>
+                <span class="ip-close" onclick="document.getElementById('infoPanel').style.display='none'">×</span>
+              </div>
+              <div class="ip-body" id="ipBody">
+                <!-- Contenu injecté par JS -->
+              </div>
+            </div>
+
+            <div id="zoomPlaceholder" class="map-placeholder" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index: 10; background: #f8f9fa;">
+              Sélectionnez une <b>Région</b> ou un <b>District</b> dans les filtres ci-dessus pour afficher la carte de zoom détaillée.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="funding" class="page">
+      <div class="split">
+        <article class="card panel">
+          <h2>Budget par bailleur</h2>
+          <div class="chart-wrap"><canvas id="fundingDonor"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Budget par partenaire</h2>
+          <div class="chart-wrap"><canvas id="fundingPartner"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Coût par bénéficiaire</h2>
+          <div class="chart-wrap"><canvas id="costChart"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="demography" class="page">
+      <div class="split">
+        <article class="card panel">
+          <h2>Femmes et hommes atteints</h2>
+          <div class="chart-wrap"><canvas id="genderChart"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Enfants de moins de 5 ans</h2>
+          <div class="chart-wrap"><canvas id="childrenChart"></canvas></div>
+        </article>
+        <article class="card panel">
+          <h2>Répartition démographique par région</h2>
+          <div class="chart-wrap"><canvas id="regionDemoChart"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="fivew" class="page">
+      <article class="card table-card">
+        <div class="table-head">
+          <h2>Registre détaillé des interventions 5W</h2>
+          <input id="search" type="search" placeholder="Rechercher…">
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Partenaire</th><th>Bailleur</th><th>Activité</th><th>Région</th><th>District</th><th>Commune</th><th>Atteints</th><th>Budget $</th><th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const FILES = { adm1:'mdg_bnd_adm1_region_pam.json', adm2:'mdg_bnd_adm2_dis_pam.json', adm3:'mdg_bnd_adm3_com_pam.json', data:'interventions.json' };
+    const FIELD = {
+      region:['ADM1_EN','Region','Région'], district:['ADM2_EN','District'], commune:['ADM3_EN','Commune'],
+      partner:['Partenaire','Organisation','Partner'], activity:['Activite','Activité','Activity'], status:['Statut','Status'],
+      donor:['Bailleur','Donor'], target:['Beneficiaires_Cibles','Bénéficiaires_Cibles','Cibles'],
+      reached:['Beneficiaires_Atteints','Bénéficiaires_Atteints','Atteints'], budget:['Budget_USD','Budget'],
+      women:['Femmes_Atteintes','Femmes'], men:['Hommes_Atteints','Hommes'], children:['Enfants_Moins_5ans','Enfants_Moins_5_ans'],
+      month:['Date_Mois','Mois','Month','Date']
+    };
+
+    let raw=[], filtered=[], topologies={}, maps={}, layers={}, charts={}, legends={};
+    const pick=(r,keys)=>{for(const k of keys)if(r?.[k]!==undefined&&r[k]!==null)return r[k];return ''};
+    const text=(r,key)=>String(pick(r,FIELD[key])).trim();
+    const num=(r,key)=>{const v=pick(r,FIELD[key]);return Number(String(v??0).replace(/[^0-9.-]/g,''))||0};
+    const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n||0);
+    const usd=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'USD',notation:n>=1e6?'compact':'standard',maximumFractionDigits:1,currencyDisplay:'narrowSymbol'}).format(n||0);
+    
+    const sum=(a,k)=>a.reduce((s,r)=>s+num(r,k),0);
+    const uniq=(a,k)=>new Set(a.map(r=>text(r,k)).filter(Boolean));
+    function group(a,key,metric='reached'){const m=new Map();a.forEach(r=>{const k=text(r,key)||'Non renseigné';m.set(k,(m.get(k)||0)+(metric==='count'?1:num(r,metric)))});return [...m].sort((x,y)=>y[1]-x[1])}
+    function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+
+    function updateDistricts() {
+      const reg = document.getElementById('fRegion').value;
+      const dists = raw.filter(r => !reg || text(r,'region') === reg).map(r => text(r,'district')).filter(Boolean);
+      setOptions('fDistrict', new Set(dists), 'Tous');
+      updateCommunes();
+    }
+
+    function updateCommunes() {
+      const reg = document.getElementById('fRegion').value;
+      const dist = document.getElementById('fDistrict').value;
+      const comms = raw.filter(r => (!reg || text(r,'region') === reg) && (!dist || text(r,'district') === dist)).map(r => text(r,'commune')).filter(Boolean);
+      setOptions('fCommune', new Set(comms), 'Toutes');
+    }
+
+    function setOptions(id, values, defaultLabel = 'Tous') {
+      const e = document.getElementById(id);
+      const cur = e.value;
+      e.innerHTML = `<option value="">${defaultLabel}</option>` + [...values].sort((a, b) => a.localeCompare(b, 'fr')).map(v => `<option>${escapeHtml(v)}</option>`).join('');
+      e.value = [...values].includes(cur) ? cur : '';
+    }
+
+    function initFilters() {
+      setOptions('fRegion', uniq(raw, 'region'), 'Toutes');
+      updateDistricts();
+      setOptions('fPartner', uniq(raw, 'partner'), 'Tous');
+      setOptions('fActivity', uniq(raw, 'activity'), 'Toutes');
+      setOptions('fStatus', uniq(raw, 'status'), 'Tous');
+    }
+
+    function applyFilters() {
+      filtered = raw.filter(r =>
+        (!fRegion.value || text(r, 'region') === fRegion.value) &&
+        (!fDistrict.value || text(r, 'district') === fDistrict.value) &&
+        (!fCommune.value || text(r, 'commune') === fCommune.value) &&
+        (!fPartner.value || text(r, 'partner') === fPartner.value) &&
+        (!fActivity.value || text(r, 'activity') === fActivity.value) &&
+        (!fStatus.value || text(r, 'status') === fStatus.value)
+      );
+      renderAll();
+    }
+
+    function renderKPIs() {
+      const reached = sum(filtered, 'reached');
+      const target = sum(filtered, 'target');
+      const budget = sum(filtered, 'budget');
+      const vals = [
+        ['Population atteinte', fmt(reached), '#0088ce'],
+        ['Population ciblée', fmt(target), '#27ae60'],
+        ['Taux de réalisation', target ? `${(reached / target * 100).toFixed(1)} %` : '—', '#8e5bb7'],
+        ['Budget total', usd(budget), '#f2994a'],
+        ['Partenaires actifs', fmt(uniq(filtered, 'partner').size), '#176b87'],
+        ['Districts couverts', fmt(uniq(filtered, 'district').size), '#d64545'],
+        ['Communes couvertes', fmt(uniq(filtered, 'commune').size), '#16a085'],
+        ['Coût / bénéficiaire', reached ? usd(budget / reached) : '—', '#6c5ce7']
+      ];
+      document.getElementById('kpis').innerHTML = vals.map(v => `<article class="card kpi" style="--accent:${v[2]}"><small>${v[0]}</small><strong>${v[1]}</strong><em>Données filtrées</em></article>`).join('');
+    }
+
+    function chart(id, type, labels, data, label, colors) {
+      charts[id]?.destroy();
+      const el = document.getElementById(id);
+      if (!el) return;
+      charts[id] = new Chart(el, {
+        type,
+        data: { labels, datasets: [{ label, data, backgroundColor: colors || '#0088ce', borderColor: '#0088ce', borderWidth: type === 'line' ? 2 : 0, tension: .3, fill: type === 'line' }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: ['doughnut', 'pie'].includes(type), position: 'bottom' } },
+          scales: ['doughnut', 'pie'].includes(type) ? {} : { y: { beginAtZero: true, grid: { color: '#edf2f5' } }, x: { grid: { display: false } } }
+        }
+      });
+    }
+
+    function renderCharts() {
+      const act = group(filtered, 'activity').slice(0, 7);
+      const don = group(filtered, 'donor', 'budget').slice(0, 7);
+      const sta = group(filtered, 'status', 'count').slice(0, 6);
+      const mon = group(filtered, 'month').slice().reverse();
+
+      chart('activityChart', 'bar', act.map(x => x[0]), act.map(x => x[1]), 'Atteints');
+      chart('donorChart', 'doughnut', don.map(x => x[0]), don.map(x => x[1]), 'Budget', ['#0088ce', '#27ae60', '#f2c94c', '#9b51e0', '#eb5757', '#56ccf2', '#6fcf97']);
+      chart('statusChart', 'doughnut', sta.map(x => x[0]), sta.map(x => x[1]), 'Interventions', ['#27ae60', '#f2994a', '#0088ce', '#d64545', '#9b51e0']);
+      chart('monthlyChart', 'line', mon.map(x => x[0]), mon.map(x => x[1]), 'Atteints');
+      
+      chart('fundingDonor', 'bar', don.map(x => x[0]), don.map(x => x[1]), 'Budget');
+      const par = group(filtered, 'partner', 'budget').slice(0, 7);
+      chart('fundingPartner', 'bar', par.map(x => x[0]), par.map(x => x[1]), 'Budget');
+      const costs = group(filtered, 'partner').slice(0, 7).map(([p, r]) => [p, r ? filtered.filter(x => text(x, 'partner') === p).reduce((s, x) => s + num(x, 'budget'), 0) / r : 0]);
+      chart('costChart', 'bar', costs.map(x => x[0]), costs.map(x => x[1]), 'USD/bénéficiaire');
+      
+      chart('genderChart', 'doughnut', ['Femmes', 'Hommes'], [sum(filtered, 'women'), sum(filtered, 'men')], 'Personnes', ['#9b51e0', '#2d9cdb']);
+      chart('childrenChart', 'bar', ['Enfants < 5 ans', 'Autres bénéficiaires'], [sum(filtered, 'children'), Math.max(0, sum(filtered, 'reached') - sum(filtered, 'children'))], 'Personnes', ['#f2c94c', '#b9d9ea']);
+      const rd = group(filtered, 'region').slice(0, 7);
+      chart('regionDemoChart', 'bar', rd.map(x => x[0]), rd.map(x => x[1]), 'Atteints');
+    }
+
+    function renderRanks() {
+      const a = group(filtered, 'region').slice(0, 6);
+      const max = a[0]?.[1] || 1;
+      document.getElementById('topRegions').innerHTML = a.length
+        ? a.map((x, i) => `<div class="rank-row"><b>${i + 1}</b><div>${escapeHtml(x[0])}<div class="bar"><i style="width:${x[1] / max * 100}%"></i></div></div><strong>${fmt(x[1])}</strong></div>`).join('')
+        : '<div class="empty">Aucune donnée</div>';
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('search').value || '').toLowerCase();
+      const rows = filtered.filter(r => Object.values(r).join(' ').toLowerCase().includes(q)).slice(0, 500);
+      const statusClass = s => {
+        const v = String(s).toLowerCase();
+        if (v.includes('réalis')) return 'réalisé';
+        if (v.includes('planifi')) return 'planifié';
+        if (v.includes('cours')) return 'en-cours';
+        return '';
+      };
+      document.getElementById('tableBody').innerHTML = rows.length
+        ? rows.map(r => `<tr><td>${escapeHtml(text(r, 'partner'))}</td><td>${escapeHtml(text(r, 'donor'))}</td><td>${escapeHtml(text(r, 'activity'))}</td><td>${escapeHtml(text(r, 'region'))}</td><td>${escapeHtml(text(r, 'district'))}</td><td>${escapeHtml(text(r, 'commune'))}</td><td>${fmt(num(r, 'reached'))}</td><td>${usd(num(r, 'budget'))}</td><td><span class="badge ${statusClass(text(r, 'status'))}">${escapeHtml(text(r, 'status') || '—')}</span></td></tr>`).join('')
+        : '<tr><td colspan="9" class="empty">Aucune intervention à afficher</td></tr>';
+    }
+
+    // --- Cartes Leaflet ---
+    function createMap(id, options = {}) {
+      const m = L.map(id, { zoomControl: true, attributionControl: false, ...options }).setView([-18.9, 46.8], 6);
+      
+      const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 19
+      });
+
+      const none = L.tileLayer('', { attribution: 'Fond de carte désactivé' });
+      
+      if (options.printMode) {
+        // La carte de droite n'a AUCUN fond par défaut
+        L.control.layers({ "OpenStreetMap": osm, "Aucun fond de carte": none }, null, { position: 'topright' }).addTo(m);
+        none.addTo(m);
+      } else {
+        // La carte de gauche a OSM par défaut
+        L.control.layers({ "OpenStreetMap": osm, "Aucun fond de carte": none }, null, { position: 'topright' }).addTo(m);
+        osm.addTo(m);
+      }
+      
+      return m;
+    }
+
+    function geo(level) {
+      const t = topologies[level];
+      const key = t && Object.keys(t.objects)[0];
+      return t && key ? topojson.feature(t, t.objects[key]) : null;
+    }
+
+    // --- CARTE DE GAUCHE (Choroplèthe Dynamique) ---
+    function renderPresenceMap() {
+      const mapId = 'presenceMap';
+      const m = maps[mapId] || (maps[mapId] = createMap(mapId));
+      
+      if (layers[mapId]) m.removeLayer(layers[mapId]);
+      if (legends[mapId]) m.removeControl(legends[mapId]);
+
+      const metric = document.getElementById('mapMetric')?.value || 'reached';
+      const colorsArr = ['#e0f3f8', '#abd9e9', '#74add1', '#4575b4', '#313695']; 
+
+      // Fonction utilitaire pour dessiner une couche spécifique
+      function drawLayer(level, key, prop) {
+        const g = geo(level);
+        if (!g) return;
+        
+        const grouped = new Map(group(filtered, key, metric === 'partners' ? 'count' : metric));
+        const max = Math.max(...grouped.values(), 1);
+        
+        const color = v => {
+          if (!v) return '#d1d5db';
+          const idx = Math.min(4, Math.floor(v / max * 5));
+          return colorsArr[idx];
+        };
+
+        return L.geoJSON(g, {
+          style: f => ({ 
+            color: '#ffffff',
+            weight: 1.2, 
+            fillColor: color(grouped.get(f.properties[prop]) || 0), 
+            fillOpacity: 0.9 
+          }),
+          onEachFeature: (f, l) => {
+            const n = f.properties[prop] || 'Zone';
+            const zoneData = filtered.filter(r => text(r, key) === n);
+            
+            let tooltipContent = `<strong>${escapeHtml(n)}</strong>`;
+            if (zoneData.length > 0) {
+              tooltipContent += `<span>👥 <b>Bénéficiaires :</b> ${fmt(sum(zoneData, 'reached'))}</span>
+                <span>💰 <b>Budget :</b> ${usd(sum(zoneData, 'budget'))}</span>
+                <span>🤝 <b>Partenaires :</b> ${uniq(zoneData, 'partner').size}</span>
+                <span>📋 <b>Activités :</b> ${uniq(zoneData, 'activity').size}</span>`;
+            } else {
+              tooltipContent += `<span style="color:#667785; font-style:italic;">Aucune intervention</span>`;
+            }
+            l.bindTooltip(tooltipContent, { sticky: true, className: 'custom-tooltip', direction: 'top' });
+          }
+        }).addTo(m);
+      }
+
+      // Déterminer le niveau de zoom actuel
+      const zoom = m.getZoom();
+      let currentLayer, currentLevelName;
+
+      if (zoom < 8) {
+        // Niveau Région
+        currentLayer = drawLayer('adm1', 'region', 'ADM1_EN');
+        currentLevelName = 'Régions';
+      } else if (zoom < 10) {
+        // Niveau District
+        currentLayer = drawLayer('adm2', 'district', 'ADM2_EN');
+        currentLevelName = 'Districts';
+      } else {
+        // Niveau Commune
+        currentLayer = drawLayer('adm3', 'commune', 'ADM3_EN');
+        currentLevelName = 'Communes';
+      }
+
+      layers[mapId] = currentLayer;
+
+      if (currentLayer) {
+        try { 
+          // Ne pas recadrer la carte à chaque zoom, juste ajuster si c'est la première fois
+          if (!m._boundsSet) { m.fitBounds(currentLayer.getBounds(), { padding: [30, 30] }); m._boundsSet = true; }
+        } catch (e) {}
+      }
+
+      // Ajout de la Légende
+      const LegendControl = L.Control.extend({
+        options: { position: 'bottomleft' },
+        onAdd: function () {
+          const div = L.DomUtil.create('div', 'legend-box');
+          let metricName = metric === 'budget' ? 'Budget' : metric === 'partners' ? 'Partenaires' : 'Bénéficiaires';
+          
+          // Calcul du max global pour la légende
+          const key = zoom < 8 ? 'region' : zoom < 10 ? 'district' : 'commune';
+          const grouped = new Map(group(filtered, key, metric === 'partners' ? 'count' : metric));
+          const max = Math.max(...grouped.values(), 1);
+
+          let html = `<span class="legend-title">Légende (${currentLevelName}) : ${metricName}</span>`;
+          const step = max / 5;
+          for (let i = 4; i >= 0; i--) {
+            const minVal = i * step;
+            const maxVal = (i + 1) * step;
+            const label = i === 4 ? `> ${metric==='budget'?usd(minVal):fmt(minVal)}` : `${metric==='budget'?usd(minVal):fmt(minVal)} - ${metric==='budget'?usd(maxVal):fmt(maxVal)}`;
+            html += `<div><i style="background:${colorsArr[i]}"></i> ${label}</div>`;
+          }
+          html += `<div style="margin-top:6px; border-top:1px solid #eee; padding-top:6px;"><i style="background:#d1d5db"></i> Aucune donnée</div>`;
+          
+          div.innerHTML = html;
+          return div;
+        }
+      });
+      
+      legends[mapId] = new LegendControl();
+      legends[mapId].addTo(m);
+    }
+
+    // Attacher l'événement de zoom à la carte de gauche
+    setTimeout(() => {
+      if (maps['presenceMap']) {
+        maps['presenceMap'].on('zoomend', () => {
+          renderPresenceMap();
+        });
+      }
+    }, 500);
+
+
+    // --- FONCTION D'IMPRESSION ---
+    function printMap() {
+      const format = document.getElementById('printFormat').value;
+      const style = document.getElementById('dynamicPrintStyle');
+      
+      let size = 'A4 portrait';
+      if (format === 'A4-landscape') size = 'A4 landscape';
+      if (format === 'A3-portrait') size = 'A3 portrait';
+      if (format === 'A3-landscape') size = 'A3 landscape';
+
+      style.innerHTML = `@page { size: ${size}; margin: 5mm; }`;
+      
+      if (maps['zoomMap']) {
+        maps['zoomMap'].invalidateSize();
+      }
+      
+      setTimeout(() => window.print(), 300);
+    }
+
+    // --- Panneau d'information (au clic) ---
+    function showInfoPanel(zoneName, zoneData, zoneType) {
+      const panel = document.getElementById('infoPanel');
+      const title = document.getElementById('ipTitle');
+      const body = document.getElementById('ipBody');
+      
+      title.innerHTML = `${zoneName} <span style="font-size:11px; font-weight:400; opacity:0.8;">(${zoneType})</span>`;
+      
+      if (zoneData.length === 0) {
+        body.innerHTML = `<div style="padding:10px 0; text-align:center; color:#667785; font-style:italic;">Aucune intervention dans cette zone.</div>`;
+      } else {
+        const totalReached = sum(zoneData, 'reached');
+        const totalBudget = sum(zoneData, 'budget');
+        const bailleurs = [...uniq(zoneData, 'donor')].slice(0, 5);
+        const activites = [...uniq(zoneData, 'activity')].slice(0, 5);
+        
+        let bailleursHtml = bailleurs.map(b => `<li>${escapeHtml(b)}</li>`).join('');
+        if (uniq(zoneData, 'donor').size > 5) bailleursHtml += `<li>+ ${uniq(zoneData, 'donor').size - 5} autre(s)</li>`;
+        
+        let activitesHtml = activites.map(a => `<li>${escapeHtml(a)}</li>`).join('');
+        if (uniq(zoneData, 'activity').size > 5) activitesHtml += `<li>+ ${uniq(zoneData, 'activity').size - 5} autre(s)</li>`;
+
+        body.innerHTML = `
+          <div class="ip-stat"><span>Bénéficiaires</span><b>${fmt(totalReached)}</b></div>
+          <div class="ip-stat"><span>Budget total</span><b>${usd(totalBudget)}</b></div>
+          <div class="ip-stat"><span>Interventions</span><b>${zoneData.length}</b></div>
+          
+          <div class="ip-section-title">Bailleurs (${uniq(zoneData, 'donor').size})</div>
+          <ul>${bailleursHtml}</ul>
+          
+          <div class="ip-section-title">Activités (${uniq(zoneData, 'activity').size})</div>
+          <ul>${activitesHtml}</ul>
+        `;
+      }
+      
+      panel.style.display = 'block';
+    }
+
+    // --- Carte de zoom professionnelle (Onglet Présence - Droite) ---
+    function renderZoomMap() {
+      const reg = document.getElementById('fRegion').value;
+      const dist = document.getElementById('fDistrict').value;
+      const mapContainer = document.getElementById('zoomMap');
+      const placeholder = document.getElementById('zoomPlaceholder');
+      const titleDiv = document.getElementById('zoomTitle');
+      const printControls = document.getElementById('printControls');
+      const infoPanel = document.getElementById('infoPanel');
+      
+      if (!reg && !dist) {
+        if (maps['zoomMap']) { maps['zoomMap'].remove(); delete maps['zoomMap']; }
+        if (layers['zoomMap']) delete layers['zoomMap'];
+        if (legends['zoomMap']) delete legends['zoomMap'];
+        
+        mapContainer.style.display = 'none';
+        titleDiv.style.display = 'none';
+        printControls.style.display = 'none';
+        infoPanel.style.display = 'none';
+        placeholder.style.display = 'flex';
+        return;
+      }
+
+      placeholder.style.display = 'none';
+      mapContainer.style.display = 'block';
+      titleDiv.style.display = 'block';
+      printControls.style.display = 'flex';
+      infoPanel.style.display = 'none';
+
+      if (dist) titleDiv.innerHTML = `Communes du district de <b>${escapeHtml(dist)}</b>`;
+      else if (reg) titleDiv.innerHTML = `Districts de la région <b>${escapeHtml(reg)}</b>`;
+
+      if (!maps['zoomMap']) {
+        maps['zoomMap'] = L.map('zoomMap', { 
+          zoomControl: true, 
+          attributionControl: false,
+          printMode: true 
+        });
+        // AUCUN fond de carte ajouté ici, comme demandé
+      }
+      
+      const m = maps['zoomMap'];
+      
+      if (layers['zoomMap']) m.removeLayer(layers['zoomMap']);
+      if (legends['zoomMap']) m.removeControl(legends['zoomMap']);
+
+      const gCom = geo('adm3'); 
+      const gDis = geo('adm2'); 
+      const gReg = geo('adm1'); 
+
+      const metric = document.getElementById('mapMetric')?.value || 'reached';
+      const sourceData = filtered; 
+      const grouped = new Map(group(sourceData, 'commune', metric === 'partners' ? 'count' : metric));
+      const max = Math.max(...grouped.values(), 1);
+      
+      const colorsArr = ['#e0f3f8', '#abd9e9', '#74add1', '#4575b4', '#313695']; 
+      const color = v => {
+        if (!v) return '#d1d5db';
+        const idx = Math.min(4, Math.floor(v / max * 5));
+        return colorsArr[idx];
+      };
+
+      const layerGroup = L.featureGroup().addTo(m);
+
+      // 1. Ajout des communes colorées
+      L.geoJSON(gCom, {
+        filter: f => grouped.has(f.properties.ADM3_EN),
+        style: f => ({
+          color: '#888',
+          weight: 1,
+          fillColor: color(grouped.get(f.properties.ADM3_EN) || 0),
+          fillOpacity: 0.85
+        }),
+        onEachFeature: (f, l) => {
+          const n = f.properties.ADM3_EN;
+          const zoneData = sourceData.filter(r => text(r, 'commune') === n);
+          
+          if (zoneData.length > 0) {
+            l.bindTooltip(n, { permanent: true, direction: 'center', className: 'label-commune' });
+            l.on('click', () => { showInfoPanel(n, zoneData, 'Commune'); });
+            l.bindTooltip(`<strong>${escapeHtml(n)}</strong><br>👥 ${fmt(sum(zoneData, 'reached'))} atteints<br>💰 ${usd(sum(zoneData, 'budget'))}`, { sticky: true, className: 'custom-tooltip' });
+          }
+        }
+      }).addTo(layerGroup);
+
+      // 2. Ajout des limites de districts
+      L.geoJSON(gDis, {
+        filter: f => {
+          if (dist) return f.properties.ADM2_EN === dist;
+          if (reg) return sourceData.some(r => text(r,'district') === f.properties.ADM2_EN);
+          return false;
+        },
+        style: { color: '#000', weight: 2, fill: false },
+        onEachFeature: (f, l) => {
+          const n = f.properties.ADM2_EN;
+          if (!dist) {
+             l.bindTooltip(n, { permanent: true, direction: 'center', className: 'label-district' });
+          }
+          l.on('click', (e) => {
+            L.DomEvent.stopPropagation(e); 
+            const zoneData = sourceData.filter(r => text(r, 'district') === n);
+            showInfoPanel(n, zoneData, 'District');
+          });
+        }
+      }).addTo(layerGroup);
+
+      // 3. Ajout de la limite de région
+      if (reg) {
+        L.geoJSON(gReg, {
+          filter: f => f.properties.ADM1_EN === reg,
+          style: { color: '#000', weight: 3.5, fill: false },
+          onEachFeature: (f, l) => {
+            const n = f.properties.ADM1_EN;
+            l.bindTooltip(n, { permanent: true, direction: 'center', className: 'label-region' });
+            l.on('click', (e) => {
+              L.DomEvent.stopPropagation(e);
+              const zoneData = sourceData.filter(r => text(r, 'region') === n);
+              showInfoPanel(n, zoneData, 'Région');
+            });
+          }
+        }).addTo(layerGroup);
+      }
+
+      layers['zoomMap'] = layerGroup;
+      try { m.fitBounds(layerGroup.getBounds(), { padding: [20, 20] }); } catch(e) {}
+      
+      // Légende
+      const LegendControl = L.Control.extend({
+        options: { position: 'bottomleft' },
+        onAdd: function () {
+          const div = L.DomUtil.create('div', 'legend-box');
+          let metricName = metric === 'budget' ? 'Budget' : metric === 'partners' ? 'Partenaires' : 'Bénéficiaires';
+          
+          let html = `<span class="legend-title">Légende : ${metricName}</span>`;
+          const step = max / 5;
+          for (let i = 4; i >= 0; i--) {
+            const minVal = i * step;
+            const maxVal = (i + 1) * step;
+            const label = i === 4 ? `> ${metric==='budget'?usd(minVal):fmt(minVal)}` : `${metric==='budget'?usd(minVal):fmt(minVal)} - ${metric==='budget'?usd(maxVal):fmt(maxVal)}`;
+            html += `<div><i style="background:${colorsArr[i]}"></i> ${label}</div>`;
+          }
+          html += `<div style="margin-top:6px; border-top:1px solid #eee; padding-top:6px;"><i style="background:#d1d5db"></i> Aucune donnée</div>`;
+          
+          html += `<div style="margin-top:6px; border-top:1px solid #eee; padding-top:6px;">
+            <div style="display:flex; align-items:center; margin-bottom:4px;"><span style="width:20px; height:0; border-top:3.5px solid #000; margin-right:8px; display:inline-block;"></span> Limite Région</div>
+            <div style="display:flex; align-items:center; margin-bottom:4px;"><span style="width:20px; height:0; border-top:2px solid #000; margin-right:8px; display:inline-block;"></span> Limite District</div>
+            <div style="display:flex; align-items:center;"><span style="width:20px; height:0; border-top:1px solid #888; margin-right:8px; display:inline-block;"></span> Limite Commune</div>
+          </div>`;
+          
+          div.innerHTML = html;
+          return div;
+        }
+      });
+      legends['zoomMap'] = new LegendControl();
+      legends['zoomMap'].addTo(m);
+
+      // Flèche Nord
+      const NorthArrow = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: function () {
+          const div = L.DomUtil.create('div', 'north-arrow');
+          div.innerHTML = `<div style="background: rgba(255,255,255,0.9); padding: 5px 8px; border-radius: 4px; border: 1px solid #ccc; text-align: center; font-weight: bold; font-size: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">N<br><span style="font-size: 20px; line-height: 1;">↑</span></div>`;
+          return div;
+        }
+      });
+      new NorthArrow().addTo(m);
+
+      // Échelle
+      L.control.scale({ position: 'bottomright', imperial: false, metric: true }).addTo(m);
+      
+      setTimeout(() => m.invalidateSize(), 100);
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderCharts();
+      renderRanks();
+      renderTable();
+      
+      // Mise à jour de la carte principale (Vue exécutive)
+      if (document.getElementById('executive').classList.contains('active')) {
+        // On utilise la fonction générique pour la carte executive
+        const m = maps['map'] || (maps['map'] = createMap('map'));
+        if (layers['map']) m.removeLayer(layers['map']);
+        if (legends['map']) m.removeControl(legends['map']);
+        
+        const level = document.getElementById('adminLevel').value;
+        const prop = level === 'adm1' ? 'ADM1_EN' : level === 'adm3' ? 'ADM3_EN' : 'ADM2_EN';
+        const key = level === 'adm1' ? 'region' : level === 'adm3' ? 'commune' : 'district';
+        const metric = document.getElementById('mapMetric')?.value || 'reached';
+        
+        const g = geo(level);
+        const grouped = new Map(group(filtered, key, metric === 'partners' ? 'count' : metric));
+        const max = Math.max(...grouped.values(), 1);
+        const colorsArr = ['#e0f3f8', '#abd9e9', '#74add1', '#4575b4', '#313695']; 
+        const color = v => {
+          if (!v) return '#d1d5db';
+          const idx = Math.min(4, Math.floor(v / max * 5));
+          return colorsArr[idx];
+        };
+
+        layers['map'] = L.geoJSON(g, {
+          style: f => ({ color: '#ffffff', weight: 1.2, fillColor: color(grouped.get(f.properties[prop]) || 0), fillOpacity: 0.9 }),
+          onEachFeature: (f, l) => {
+            const n = f.properties[prop] || 'Zone';
+            const zoneData = filtered.filter(r => text(r, key) === n);
+            let tooltipContent = `<strong>${escapeHtml(n)}</strong>`;
+            if (zoneData.length > 0) {
+              tooltipContent += `<span>👥 <b>Bénéficiaires :</b> ${fmt(sum(zoneData, 'reached'))}</span>
+                <span>💰 <b>Budget :</b> ${usd(sum(zoneData, 'budget'))}</span>`;
+            } else {
+              tooltipContent += `<span style="color:#667785; font-style:italic;">Aucune intervention</span>`;
+            }
+            l.bindTooltip(tooltipContent, { sticky: true, className: 'custom-tooltip', direction: 'top' });
+          }
+        }).addTo(m);
+        try { m.fitBounds(layers['map'].getBounds(), { padding: [30, 30] }); } catch (e) {}
+      }
+      
+      // Mise à jour de la vue Présence
+      if (document.getElementById('presence').classList.contains('active')) {
+        renderPresenceMap(); // Carte de gauche
+        renderZoomMap();     // Carte de droite
+      }
+    }
+
+    async function load() {
+      try {
+        const [a1, a2, a3, d] = await Promise.all([
+          fetch(FILES.adm1).then(r => r.json()),
+          fetch(FILES.adm2).then(r => r.json()),
+          fetch(FILES.adm3).then(r => r.json()),
+          fetch(FILES.data).then(r => { if (!r.ok) throw new Error('interventions.json absent'); return r.json(); })
+        ]);
+
+        topologies = { adm1: a1, adm2: a2, adm3: a3 };
+        raw = Array.isArray(d) ? d : (d.interventions || d.data || []);
+        filtered = raw;
+
+        initFilters();
+        document.getElementById('dataStatus').style.display = 'none';
+        document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString('fr-FR');
+        renderAll();
+      } catch (e) {
+        try {
+          const [a1, a2, a3] = await Promise.all([fetch(FILES.adm1).then(r => r.json()), fetch(FILES.adm2).then(r => r.json()), fetch(FILES.adm3).then(r => r.json())]);
+          topologies = { adm1: a1, adm2: a2, adm3: a3 };
+          // Map init fallback
+        } catch (_) {}
+        document.getElementById('dataStatus').textContent = 'Les limites administratives sont prêtes. Placez interventions.json dans le même dossier.';
+        raw = [];
+        filtered = [];
+        renderAll();
+      }
+    }
+
+    document.querySelectorAll('.nav button').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === b.dataset.page));
+        setTimeout(() => {
+          if (b.dataset.page === 'presence') {
+            renderPresenceMap();
+            renderZoomMap();
+          }
+          Object.values(maps).forEach(m => m.invalidateSize());
+        }, 100);
+      };
+    });
+
+    document.getElementById('fRegion').addEventListener('change', () => { updateDistricts(); applyFilters(); });
+    document.getElementById('fDistrict').addEventListener('change', () => { updateCommunes(); applyFilters(); });
+    ['fCommune', 'fPartner', 'fActivity', 'fStatus'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+
+    document.getElementById('reset').onclick = () => {
+      document.querySelectorAll('.filters select').forEach(x => x.value = '');
+      updateDistricts();
+      applyFilters();
+    };
+
+    document.getElementById('search').oninput = renderTable;
+    document.getElementById('adminLevel').onchange = () => renderAll();
+    document.getElementById('mapMetric').onchange = () => renderAll();
+
+    window.addEventListener('load', load);
+  </script>
+  <!-- Élément pour gérer dynamiquement la taille de la page à l'impression -->
+  <style id="dynamicPrintStyle"></style>
+</body>
+</html>
